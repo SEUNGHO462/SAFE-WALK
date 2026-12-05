@@ -7,6 +7,7 @@ CCTV·보안등·경찰관서의 위치와 주변 정보를 함께 살펴보는 
 | 페이지 | HTML | React 시작 파일 | 주요 스타일 |
 | --- | --- | --- | --- |
 | 서비스 소개·데이터 안내 | `index.html` | `src/entries/home.jsx` | `IntroductionEditorial.css`, `IntroductionContent.css` |
+| 로그인 | `login.html` | `src/entries/login.jsx` | `auth.css` |
 | 시설 지도 | `map.html` | `src/entries/map.jsx` | `FacilityMap.css` |
 | 데이터 연결 탐색 | `connections.html` | `src/entries/connections.jsx` | `Connections.css` |
 
@@ -38,6 +39,21 @@ VITE_KAKAO_MAP_KEY=your_javascript_key
 REST API 키나 Admin 키를 넣지 마세요. `.env.local`은 Git에 포함되지 않습니다. `VITE_` 변수는 브라우저용 빌드에 포함되므로 JavaScript 키는 SDK 도메인 제한으로 관리해야 합니다. 지도 SDK 설정은 [카카오맵 공식 문서](https://apis.map.kakao.com/web/guide/)를 참고하세요.
 
 키가 없으면 지도 영역에 안내 이미지를 표시합니다. 시설 검색과 좌표 기반 주변 조회는 별도로 사용할 수 있습니다.
+
+## Supabase 로그인 설정
+
+1. Supabase 프로젝트의 URL과 Publishable key를 로컬 `.env.local`에 추가합니다. Netlify에서는 같은 이름의 빌드 환경 변수를 설정합니다.
+
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
+```
+
+2. Supabase의 **Authentication → URL Configuration**에서 **Site URL**을 배포 사이트 주소로 지정합니다. **Redirect URLs**에는 `http://127.0.0.1:5177/login.html`과 실제 배포 주소의 `/login.html`을 추가합니다.
+3. **Authentication → Sign In / Providers**에서 Google과 Kakao를 켭니다. Google의 OAuth 클라이언트 ID·보안 비밀번호와 카카오의 REST API 키·카카오 로그인 Client Secret은 Supabase 제공자 설정에 입력합니다. Google과 Kakao 쪽에는 Supabase가 표시하는 `/auth/v1/callback` 주소를 등록합니다. [Google 설정](https://supabase.com/docs/guides/auth/social-sign-in/auth-google), [Kakao 설정](https://supabase.com/docs/guides/auth/social-sign-in/auth-kakao)
+4. 개발 서버를 다시 시작하거나 Netlify에서 다시 빌드합니다. 로그인 화면에서 두 제공자가 동작하는지 각각 확인합니다.
+
+서비스 소개는 공개입니다. 로그인 확인은 지도와 연결 탐색 화면에 적용되며, 화면에 쓰이는 공공데이터 파일은 정적 자산으로 제공됩니다.
 
 ## 포함 기능
 
@@ -72,7 +88,7 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-빌드 결과는 `dist/`에 생성됩니다. 배포 시 `index.html`, `map.html`, `connections.html`과 관련 정적 자산을 함께 제공해야 합니다. 이 저장소 업로드 자체로 웹사이트가 자동 배포되지는 않습니다.
+빌드 결과는 `dist/`에 생성됩니다. 배포 시 `index.html`, `login.html`, `map.html`, `connections.html`과 관련 정적 자산을 함께 제공해야 합니다. 이 저장소 업로드 자체로 웹사이트가 자동 배포되지는 않습니다.
 
 ## 이미지
 

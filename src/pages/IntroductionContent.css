@@ -1,4 +1,26 @@
 /* The editorial gallery and the richer service walkthrough are home-only. */
+.sw-cover-copy p {
+  max-width: 32rem;
+}
+.sw-cover .sw-cover-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  background: #f2d8a0;
+  border-color: #f2d8a0;
+  color: #1a271c;
+}
+.sw-cover .sw-cover-action:hover {
+  background: #fae8c2;
+  border-color: #fae8c2;
+  color: #1a271c;
+}
+.sw-cover .sw-cover-action:focus-visible,
+.sw-cover .sw-scroll:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
 .sw-photo-stories {
   display: grid;
   gap: clamp(64px, 10svh, 116px);

@@ -8,6 +8,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
+        login: fileURLToPath(new URL('./login.html', import.meta.url)),
         map: fileURLToPath(new URL('./map.html', import.meta.url)),
         connections: fileURLToPath(new URL('./connections.html', import.meta.url)),
       },

@@ -49,23 +49,21 @@ export default function IntroductionEditorial() {
       <img className="sw-cover-image" src="/assets/night-walk-hero.png" alt="따뜻한 조명이 켜진 주거 지역의 저녁 산책길을 표현한 이미지" width="1536" height="1024" fetchPriority="high"/>
       <div className="sw-cover-shade"/>
       <div className="sw-cover-copy">
-        <span className="sw-kicker">일상의 길을, 조금 더 자세히</span>
-        <h1 id="sw-title">공공데이터로 살피는<br/>오늘의 귀갓길.</h1>
-        <p>CCTV, 보안등, 경찰관서의 위치를 한곳에서.<br/>익숙한 길 주변의 정보를 새롭게 발견하세요.</p>
-        <a className="sw-light-link" href="/map.html">시설 지도 살펴보기 <MapPin size={19}/></a>
+        <span className="sw-kicker">전북특별자치도 군산시</span>
+        <h1 id="sw-title">오늘 걷는 길 주변에<br/>어떤 시설이 있을까요?</h1>
+        <p>군산시 지도에서 CCTV, 보안등, 경찰관서를 찾고, 선택한 시설 주변에 무엇이 있는지 살펴보세요.</p>
+        <a className="sw-button sw-cover-action" href="/map.html"><MapPin size={19} aria-hidden="true"/> 주변 시설 지도 열기</a>
       </div>
-      <a className="sw-scroll" href="#about"><span>SCROLL TO EXPLORE</span><ChevronDown size={19}/></a>
+      <a className="sw-scroll" href="#about"><span>서비스 소개 보기</span><ChevronDown size={19} aria-hidden="true"/></a>
     </section>
 
     <a href="/map.html" className="sw-ribbon">지도로 확인하는 우리 동네 안전시설 <MapPin size={16}/></a>
 
     <section className="sw-welcome sw-width" id="about">
-      <span className="sw-kicker" data-reveal>ABOUT SAFE-WALK</span>
-      <h2 data-reveal>길을 선택하기 전,<br/>주변을 이해하는 시간.</h2>
-      <p data-reveal>따로 찾아보던 안전시설 정보를 하나의 지도에 모았습니다.<br className="sw-desktop-break"/>
-        시설의 위치와 주변 분포를 확인하고, 내게 필요한 정보를 살펴보세요.<br className="sw-desktop-break"/>
-        SAFE-WALK는 공공데이터를 통해 귀갓길을 이해하는 새로운 시선을 제공합니다.</p>
-      <a className="sw-button" data-reveal href="/map.html">우리 동네 탐색하기</a>
+      <h2 data-reveal>평소 지나는 길을<br/>지도에서 살펴보세요.</h2>
+      <p data-reveal>집 근처나 자주 지나는 골목에서 시설 하나를 골라 보세요.<br className="sw-desktop-break"/>
+        선택한 시설을 중심으로 100m, 300m, 500m 이내에 어떤 시설이 있는지 확인할 수 있어요.</p>
+      <a className="sw-button" data-reveal href="/login.html">로그인하고 지도 보기</a>
     </section>
 
     <section className="sw-editorial">
