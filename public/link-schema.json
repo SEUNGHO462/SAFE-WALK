@@ -1,0 +1,1 @@
+{"description":"아래 links 배열에 현재 시설 ID를 사용한 연결 결과를 넣으세요. 이 파일은 빈 입력 형식이며 실제 연결 결과가 아닙니다.","fields":{"source":"기준 시설 id (예: cctv:CCTV-...)","target":"대상 시설 id (예: lamp:...)","relation":"관계 이름","evidence":"연결 기준과 검토 근거"},"links":[]}

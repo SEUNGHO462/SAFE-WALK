@@ -1,0 +1,19 @@
+# Installed packages and generated builds
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+
+# Never commit local API keys or environment files
+.env
+.env.*
+!.env.example
+
+# Local backups, archives and editor state
+backup*/
+backups/
+*.zip
+.vscode/
+.DS_Store
+Thumbs.db

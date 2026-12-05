@@ -1,0 +1,6 @@
+Method: built-in image generation.
+Output: neighborhood-overview.png
+Purpose: illustrative service-introduction photo, not a documentary photograph of Gunsan.
+
+Final prompt:
+Use case: photorealistic-natural. Asset type: landscape editorial photograph for a Korean public facility information website. Scene: an ordinary contemporary Korean residential neighborhood viewed from an elevated oblique rooftop perspective at early blue hour, a small tree-lined pedestrian street intersecting a second street, low apartment buildings, everyday sidewalks and restrained warm streetlights, calm believable atmosphere. Composition: coherent single photograph, visible interconnected neighborhood paths and places, moderate height so the streets remain recognizable, natural imperfect building and paving textures, dark green trees, muted blue sky and amber lights. No text, logos, map overlays, icons, pins, borders, collage, watermark or UI. Not a named real place; illustrative service image. Wide 3:2 composition, photorealistic editorial architectural photography.
