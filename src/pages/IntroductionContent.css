@@ -1,29 +1,53 @@
 /* The editorial gallery and the richer service walkthrough are home-only. */
-.sw-photo-columns {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  padding: 52px 0 0;
-  align-items: start;
+.sw-photo-stories {
+  display: grid;
+  gap: clamp(64px, 10svh, 116px);
+  padding-top: clamp(48px, 8svh, 92px);
 }
-.sw-photo-story { width:100%; max-width:none; min-width:0; }
-.sw-story-left { padding-top:0; }
-.sw-story-right { padding-top:58px; }
-.sw-story-third { padding-top:116px; }
-.sw-photo-frame { aspect-ratio:4/4.8; }
-.sw-photo-story p { font-size:.94rem; line-height:1.9; }
-.sw-photo-story h3 { font-size:1.85rem; }
-.sw-story-third img { object-position:center; }
+.sw-photo-story {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 28rem);
+  justify-content: center;
+  grid-template-areas: "photo copy";
+  gap: clamp(28px, 6vw, 104px);
+  align-items: center;
+  min-height: min(65svh, 580px);
+}
+.sw-photo-story-reversed {
+  grid-template-columns: minmax(0, 28rem) minmax(0, 460px);
+  grid-template-areas: "copy photo";
+}
+.sw-photo-frame {
+  grid-area: photo;
+  overflow: hidden;
+  aspect-ratio: 5 / 6;
+  background: #dfe5dc;
+}
+.sw-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.2,.65,.3,1);
+}
+.sw-photo-story:first-child img { object-position: 62% center; }
+.sw-photo-story-reversed img { object-position: center 40%; }
+.sw-photo-story:hover img { transform: scale(1.035); }
+.sw-story-copy { grid-area: copy; max-width: 28rem; }
+.sw-caption { display:block; color:#687668; font-size:.8rem; margin-bottom:13px; letter-spacing:.04em; }
+.sw-photo-story h3 { font-size:clamp(2rem, 3.4vw, 3.35rem); margin:0 0 16px; }
+.sw-photo-story p { font-size:clamp(.95rem, 1.3vw, 1.09rem); color:#5f6b5f; line-height:1.9; margin:0; }
+.sw-story-copy p + p { margin-top:12px; }
 .sw-editorial-quote {
-  grid-column:1/-1;
-  margin:24px 0 0;
+  border-top:1px solid #cdd4c9;
   padding:30px 0 0;
-  width:100%;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:25px;
 }
-.sw-editorial-quote p { margin:0; font-size:1.35rem; }
+.sw-editorial-quote span { font-size:.7rem; letter-spacing:.16em; color:#697869; }
+.sw-editorial-quote p { margin:0; font-family:Georgia,'Batang',serif; color:#455740; font-size:1.35rem; line-height:1.7; }
 .sw-editorial-quote a { display:flex; align-items:center; gap:12px; font-size:.85rem; white-space:nowrap; border-bottom:1px solid #abb7a4; padding:10px 0; }
 .sw-mobile-break { display:none; }
 .sw-experience { grid-template-columns: .8fr 1.2fr; gap:7vw; padding-top:110px; padding-bottom:110px; }
@@ -60,15 +84,7 @@
 .sw-example-counts strong { display:block; font-size:1.85rem; font-weight:500; letter-spacing:-.04em; margin-top:8px; color:#2d4827; }
 .sw-example-counts strong small { font-size:.72rem; margin-left:5px; }
 .sw-live-example>small { font-size:.69rem; color:#839071; display:block; }
-@media(min-width:1700px) {
-  .sw-photo-columns { gap:40px; }
-}
 @media(max-width:1000px) {
-  .sw-photo-columns { gap:22px; }
-  .sw-story-right { padding-top:35px; }
-  .sw-story-third { padding-top:70px; }
-  .sw-photo-story p { font-size:.86rem; }
-  .sw-photo-story p br { display:none; }
   .sw-editorial-quote { flex-wrap:wrap; }
   .sw-editorial-quote>span { width:100%; }
   .sw-experience { grid-template-columns:.9fr 1.1fr; gap:4vw; }
@@ -79,14 +95,16 @@
   .sw-example-counts span { gap:4px; font-size:.68rem; }
 }
 @media(max-width:700px) {
-  .sw-photo-columns { grid-template-columns:1fr; gap:38px; padding-top:35px; }
-  .sw-photo-story { width:100%; }
-  .sw-story-left,.sw-story-right,.sw-story-third { padding:0; justify-self:stretch; }
-  .sw-photo-frame { aspect-ratio:5/4; }
-  .sw-story-right img { object-position:center 40%; }
-  .sw-photo-story h3 { font-size:1.65rem; }
-  .sw-photo-story p { font-size:.9rem; }
-  .sw-editorial-quote { grid-column:1; margin:0; padding-top:24px; gap:20px; display:block; }
+  .sw-photo-stories { gap:60px; padding-top:40px; }
+  .sw-photo-story, .sw-photo-story-reversed {
+    grid-template-columns:minmax(0, 1fr);
+    grid-template-areas:"photo" "copy";
+    gap:20px;
+    min-height:0;
+  }
+  .sw-photo-story h3 { font-size:1.9rem; margin-bottom:10px; }
+  .sw-photo-story p { font-size:.95rem; }
+  .sw-editorial-quote { padding-top:24px; display:block; }
   .sw-editorial-quote p { font-size:1.3rem; margin:14px 0 22px; }
   .sw-editorial-quote a { width:max-content; }
   .sw-mobile-break { display:block; }
